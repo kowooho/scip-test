@@ -1,0 +1,138 @@
+[
+{
+    "name": "activate",
+    "signature": "function activate(context){",
+    "code_type": "Method",
+    "docstring": "VSCode 확장 애플리케이션 활성화 함수로, 사이드바에 어시스턴트 뷰를 등록하고 설정 명령어를 처리하며 구성 변경을 감시합니다.",
+    "line_from": 9,
+    "line_to": 31,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\extension.js",
+        "file_name": "extension.js",
+        "struct_name": "Global",
+        "snippet": "function activate(context){\n\tconst provider = new AssistantViewProvider(context.extensionUri);\n\tcontext.subscriptions.push(\n\t\tvscode.window.registerWebviewViewProvider(\t\t\t\t\t\t\t\t\t\t\n\t\t\tprovider.viewType,\n\t\t\tprovider\n\t\t),\n\t\tvscode.commands.registerCommand(\"assistant-sidebar.openSettings\", ()=> {\t\t \n\t\t\tvscode.commands.executeCommand(\n\t\t\t\t\"workbench.action.openSettings\",\n\t\t\t\t\"IMDS-CHAT\"\n\t\t\t);\n\t\t}),\n\t\tvscode.workspace.onDidChangeConfiguration(e=>{\n\t\t\tif(e.affectsConfiguration(\"IMDS-CHAT.apiUrl\")){\n\t\t\t\tconsole.log(\"================ Configuration Changed ================\");\n\t\t\t\tconst config = vscode.workspace.getConfiguration('IMDS-CHAT');\n\t\t\t\tconst url = config.get('apiUrl')\n\t\t\t\tif(url) provider.sendMessageToWebview({ command: 'getApiUrl', data: {\"url\": url} })\n\t\t\t}\n\t\t})\t\n\t);\t\n}"
+    },
+    "text": "activate 메서드는 VSCode 확장 애플리케이션의 시작 진입점으로, 확장 기능이 활성화될 때 호출됩니다. 이 메서드는 두 가지 주요 작업을 수행합니다. 첫째, AssistantViewProvider 클래스를 사용하여 웹뷰 뷰를 등록하고, 해당 뷰를 확장 컨텍스트의 구독 목록에 추가합니다. 둘째, 'assistant-sidebar.openSettings' 명령어를 등록하여 사용자가 설정 화면을 열 수 있도록 하며, 이 명령어는 workbench.action.openSettings 명령어를 실행하면서 'IMDS-CHAT' 설정 섹션을 표시합니다. 또한, workspace configuration 변경을 감시하는 이벤트 리스너를 등록하여, IMDS-CHAT.apiUrl 설정이 변경될 경우 웹뷰에 새로운 API URL 정보를 전송합니다. 이 메서드는 별도의 반환값 없이, 확장 기능의 초기화 및 이벤트 처리 로직을 담당합니다.",
+    "index": 0
+},
+{
+    "name": "deactivate",
+    "signature": "function deactivate(){",
+    "code_type": "Method",
+    "docstring": "확장 애플리케이션 비활성화 함수",
+    "line_from": 37,
+    "line_to": 39,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\extension.js",
+        "file_name": "extension.js",
+        "struct_name": "Global",
+        "snippet": "function deactivate(){\n\n}"
+    },
+    "text": "deactivate 메서드는 확장 애플리케이션을 비활성화하는 역할을 수행합니다. 이 메서드는 연구개발센터 류재정 프로젝트에 의해 구현되었으며, 애플리케이션의 기능을 일시적으로 비활성화하거나 해제하는 작업을 담당합니다. 현재 구현된 내용은 빈 함수로, 실제 비활성화 로직은 추가되어 있지 않습니다. 메서드명은 'deactivate'이며, 파라미터는 없고 반환값도 없습니다. 로직 흐름은 애플리케이션의 비활성화 처리를 위한 기본적인 틀을 제공하며, 실제 구현 시에는 관련 리소스 해제, 이벤트 제거, 상태 초기화 등의 작업이 포함될 것으로 예상됩니다.",
+    "index": 1
+},
+{
+    "name": "constructor",
+    "signature": "constructor(_extensionUri){",
+    "code_type": "Method",
+    "docstring": "뷰 유형과 확장 URI를 설정하고 웹뷰 메시지 리스너를 설정하는 생성자 메서드입니다.",
+    "line_from": 11,
+    "line_to": 15,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\panels\\AssistantViewProvider.js",
+        "file_name": "AssistantViewProvider.js",
+        "struct_name": "Global",
+        "snippet": "constructor(_extensionUri){\n        this.viewType = \"assistantView\"\n        this.#_extensionUri = _extensionUri \n        this.#_setWebviewMessageListener\n    }"
+    },
+    "text": "생성자 메서드는 객체의 초기 상태를 설정합니다. 매개변수로 전달된 확장 URI를 비공개 필드에 저장하고, 뷰 유형을 'assistantView'로 설정하며, 웹뷰 메시지 리스너를 설정합니다. 이 메서드는 클래스 인스턴스가 생성될 때 자동으로 호출되어 필요한 초기화 작업을 수행합니다. 파라미터로는 확장 URI를 받으며, 반환값은 없습니다. 로직 흐름은 다음과 같습니다: 1) 뷰 유형을 'assistantView'로 설정, 2) 전달된 확장 URI를 비공개 필드에 저장, 3) 웹뷰 메시지 리스너를 설정하는 내부 메서드 호출",
+    "index": 2
+},
+{
+    "name": "resolveWebviewView",
+    "signature": "resolveWebviewView(webviewView, context, token){",
+    "code_type": "Method",
+    "docstring": "웹뷰 뷰를 해결하고 설정하며, 웹뷰 콘텐츠를 로드하는 메서드입니다.",
+    "line_from": 18,
+    "line_to": 32,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\panels\\AssistantViewProvider.js",
+        "file_name": "AssistantViewProvider.js",
+        "struct_name": "Global",
+        "snippet": "resolveWebviewView(webviewView, context, token){\n        this.#_view = webviewView;\n        webviewView.webview.options = {\n            enableScripts: true,\n            localResourceRoots: [\n                Uri.joinPath(this.#_extensionUri, 'webview-ui', 'dist')\n            ]\n        };\n        \n        const nonce = `${randomUUID().replace(/-/g, '')}`;\n        const apiUrl = workspace.getConfiguration('IMDS-CHAT').get('apiUrl')\n        const html = this.#_getWebviewContent(webviewView.webview, nonce, apiUrl);\n        webviewView.webview.html = html;\n        this.#_setWebviewMessageListener(webviewView.webview);\n    }"
+    },
+    "text": "이 메서드는 웹뷰 뷰를 초기화하고 구성하며, 웹뷰 콘텐츠를 로드하는 역할을 합니다. 매개변수로는 webviewView(웹뷰 뷰 객체), context(컨텍스트 객체), token(취소 토큰)을 받습니다. 메서드 내부에서는 주어진 웹뷰 뷰에 대한 옵션을 설정하여 스크립트 실행을 허용하고, 로컬 리소스 루트를 지정합니다. 또한 고유한 넌스 값을 생성하고 API URL을 가져와 웹뷰 콘텐츠를 생성한 후, 웹뷰에 HTML 콘텐츠를 설정하고 메시지 리스너를 등록합니다. 이 메서드는 웹뷰 기반의 인터페이스를 초기화하고 사용자 입력에 따라 동작하도록 구성하는 데 중요한 역할을 합니다.",
+    "index": 3
+},
+{
+    "name": "#_getWebviewContent",
+    "signature": "#_getWebviewContent(webview, nonce, apiUrl){",
+    "code_type": "Method",
+    "docstring": "웹뷰 화면의 HTML 콘텐츠를 생성하여 반환합니다. 이 메서드는 웹뷰에 표시될 기본 HTML 구조와 스타일, 스크립트 파일 경로를 포함하며, 보안 정책(CSP)과 네이티브 API 호출을 위한 설정을 포함합니다.",
+    "line_from": 40,
+    "line_to": 65,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\panels\\AssistantViewProvider.js",
+        "file_name": "AssistantViewProvider.js",
+        "struct_name": "Global",
+        "snippet": "#_getWebviewContent(webview, nonce, apiUrl){\n        const baseUrl = webview.asWebviewUri(Uri.joinPath(this.#_extensionUri, \"webview-ui\", \"dist\"));\n        const stylesUrl = Uri.joinPath(baseUrl, \"assets\", \"index.css\")\n        const scriptUrl = Uri.joinPath(baseUrl, \"assets\", \"index.js\")\n        return `\n            <!DOCTYPE html>\n            <html lang=\"ko\">\n                <head>\n                <meta charset=\"UTF-8\" />\n                <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n                <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; connect-src https://api.openai.com ${apiUrl}; img-src ${webview.cspSource} https: data:; style-src ${webview.cspSource} 'unsafe-inline'; script-src 'nonce-${nonce}';\">\n                <link rel=\"stylesheet\" type=\"text/css\" href=\"${stylesUrl}\">\n                <title>IMDS-CODE-ASSISTANT</title>\n                <script nonce=\"${nonce}\">\n                    window.__BASE_URL__ = \"${baseUrl}\";\n                    window.__vite_nonce__ = \"${nonce}\";\n                    window.__API_URL__ = \"${apiUrl}\";\n                </script>\n                </head>\n                <body>\n                <div id=\"root\"></div>\n                <script type=\"module\" nonce=\"${nonce}\" src=\"${scriptUrl}\"></script>\n                </body>\n            </html>\n        `\n    }"
+    },
+    "text": "이 메서드는 웹뷰 화면을 렌더링하기 위한 HTML 콘텐츠를 생성합니다. 파라미터로 전달된 webview 객체를 사용하여 웹뷰 URI를 생성하고, CSS 및 JS 파일의 경로를 설정합니다. 또한 Content-Security-Policy(CSP)를 설정하여 보안을 유지하며, API 호출을 위한 URL과 nonce 값을 설정합니다. 메서드는 웹뷰에서 실행되는 React 애플리케이션을 위한 기본 HTML 템플릿을 반환합니다. 파라미터는 webview(웹뷰 참조 객체), nonce(보안 토큰), apiUrl(외부 API 엔드포인트)이며, 반환값은 완전한 HTML 문자열입니다. 이 메서드는 웹뷰 UI 컴포넌트가 정상적으로 렌더링되도록 하기 위해 필요한 모든 구성 요소를 포함합니다.",
+    "index": 4
+},
+{
+    "name": "#_setWebviewMessageListener",
+    "signature": "#_setWebviewMessageListener(webview){",
+    "code_type": "Method",
+    "docstring": "웹뷰 메시지 리스너를 설정하여 웹뷰에서 전송된 메시지를 처리하는 메서드입니다. 특정 명령어에 따라 정보 메시지를 표시하거나 코드를 에디터에 삽입합니다.",
+    "line_from": 72,
+    "line_to": 99,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\panels\\AssistantViewProvider.js",
+        "file_name": "AssistantViewProvider.js",
+        "struct_name": "Global",
+        "snippet": "#_setWebviewMessageListener(webview){\n        webview.onDidReceiveMessage(\n            message => {\n                console.log(`========== recieve: ${message} ==========`);\n                const command = message?.command;\n                const text = message.text;\n\n                switch(command){\n                    case \"hello\":\n                        window.showInformationMessage(text);\n                        return;\n                    case \"insertCode\":{\n                        const editor = window.activeTextEditor;\n                        if(editor){\n                            // const lastLine = editor.document.lineCount - 1;\n                            // const lastLineLength = editor.document.lineAt(lastLine).text.length;\n                            const currentLine = editor.selection.active.line;\n                            const character = editor.selection.active.character;\n\n                            editor.edit(editorBuilder =>{\n                                editorBuilder.insert(new Position(currentLine, character), `\\n${message?.data?.code}`)\n                            })\n                        }\n                    }\n                }\n            }\n        );\n    }"
+    },
+    "text": "이 메서드는 웹뷰의 메시지 수신 이벤트를 처리하기 위해 사용됩니다. 메서드 이름은 _setWebviewMessageListener이며, 웹뷰 참조 객체를 매개변수로 받습니다. 웹뷰에서 전송된 메시지는 command와 text 속성을 포함하며, command에 따라 다양한 동작을 수행합니다. 'hello' 명령어의 경우, 메시지 텍스트를 사용하여 정보 메시지를 표시합니다. 'insertCode' 명령어의 경우, 현재 활성화된 에디터에 코드를 삽입합니다. 코드 삽입 시, 현재 커서 위치에 새로운 줄을 추가한 후 지정된 코드를 삽입합니다. 이 메서드는 반환값이 없습니다.",
+    "index": 5
+},
+{
+    "name": "sendMessageToWebview",
+    "signature": "sendMessageToWebview(message){",
+    "code_type": "Method",
+    "docstring": "웹뷰에 메시지를 전송하는 메서드입니다.",
+    "line_from": 101,
+    "line_to": 103,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\panels\\AssistantViewProvider.js",
+        "file_name": "AssistantViewProvider.js",
+        "struct_name": "Global",
+        "snippet": "sendMessageToWebview(message){\n        this.#_view.webview.postMessage(message);\n    }"
+    },
+    "text": "sendMessageToWebview 메서드는 웹뷰 컴포넌트로 메시지를 전송하는 역할을 합니다. 이 메서드는 단일 매개변수인 message를 받아서, 내부의 webview 객체를 통해 해당 메시지를 웹뷰에 전달합니다. 메서드는 반환값이 없으며, 주로 웹뷰와의 통신을 위한 데이터 전달에 사용됩니다. 메서드 내부에서는 this.#_view.webview.postMessage() 호출을 통해 메시지를 전송하며, 이는 웹뷰의 postMessage API를 활용하여 데이터를 전달하는 방식입니다.",
+    "index": 6
+},
+{
+    "name": "getResourceUrl",
+    "signature": "getResourceUrl = (baseUrl, ...dirs)=>{",
+    "code_type": "Method",
+    "docstring": "주어진 베이스 URL과 디렉토리 경로들을 결합하여 완전한 리소스 URL을 생성합니다.",
+    "line_from": 1,
+    "line_to": 9,
+    "context": {
+        "module": "unknown",
+        "file_path": "vscode-assistant-poc-main\\webview-ui\\src\\utils\\Util.js",
+        "file_name": "Util.js",
+        "struct_name": "Global",
+        "snippet": "getResourceUrl = (baseUrl, ...dirs)=>{\n    console.log(\"base\", baseUrl);\n    console.log(\"dir\", dirs);\n    const cleanBase = baseUrl.replace(/\\/+$/, ''); \n    const cleanDirs = dirs.map(d => d.replace(/^\\/+|\\/+$/g, '')).filter(d => d.length > 0)\n    const result = `${cleanBase}/${cleanDirs.join('/')}`;\n    console.log(`result: ${result}`);\n    return result;\n}"
+    },
+    "text": "getResourceUrl 메서드는 베이스 URL과 디렉토리 경로 목록을 입력으로 받아, 이를 적절히 정리하고 결합하여 유효한 URL 경로를 생성합니다. 이 메서드는 먼저 베이스 URL의 trailing 슬래시를 제거하고, 각 디렉토리 경로의 leading 및 trailing 슬래시를 제거하며, 빈 문자열이 아닌 경로만 필터링합니다. 그런 다음 정리된 경로들을 조합하여 최종 URL을 반환합니다. 파라미터로는 baseUrl(기본 URL)과 dirs(디렉토리 경로 배열)를 받으며, 반환값은 완성된 리소스 URL입니다. 로직 흐름은 다음과 같습니다: 1) 베이스 URL에서 trailing 슬래시 제거 2) 디렉토리 경로들에 대해 leading/trailing 슬래시 제거 및 빈 경로 필터링 3) 정리된 경로들을 '/'로 결합하여 최종 URL 생성",
+    "index": 7
+}
+]

@@ -1,0 +1,36 @@
+[
+{
+    "name": "anonymous",
+    "signature": "'../../src'",
+    "code_type": "Method",
+    "docstring": "이 메서드는 '../../src' 경로를 반환하는 익명 함수입니다.",
+    "line_from": 7,
+    "line_to": 7,
+    "context": {
+        "module": "unknown",
+        "file_path": "repro_icons.tsx",
+        "file_name": "repro_icons.tsx",
+        "struct_name": "Global",
+        "snippet": "'../../src'"
+    },
+    "text": "메서드 이름: anonymous\n\n이 메서드는 입력 매개변수 없이 '../../src' 문자열을 직접 반환하는 익명 함수입니다. 주로 파일 경로나 디렉토리 경로를 상수로 사용하기 위해 설계되었습니다. 반환 값은 문자열 타입으로, '../../src' 경로를 포함합니다. 메서드 내부 로직은 매우 단순하며, 매개변수 처리 없이 고정된 경로 문자열을 반환하는 구조입니다. 이는 일반적으로 프로젝트의 소스 코드 디렉토리 경로를 참조할 때 사용되며, 상대 경로를 기준으로 src 폴더를 가리킵니다.",
+    "index": 0
+},
+{
+    "name": "anonymous",
+    "signature": "'mouse down'",
+    "code_type": "Method",
+    "docstring": "마우스 다운 이벤트를 처리하는 메서드로, 사용자 입력에 대한 반응을 수행합니다.",
+    "line_from": 17,
+    "line_to": 17,
+    "context": {
+        "module": "unknown",
+        "file_path": "repro_icons.tsx",
+        "file_name": "repro_icons.tsx",
+        "struct_name": "Global",
+        "snippet": "'mouse down'"
+    },
+    "text": "이 메서드는 'mouse down' 이벤트를 처리하여 마우스 버튼이 눌렸을 때의 동작을 정의합니다. 메서드 이름은 'anonymous'로 지정되어 있으며, 파라미터나 반환값이 없어 단순한 이벤트 핸들링 기능만을 수행합니다. 로직 흐름은 마우스 다운 이벤트 발생 시 해당 이벤트를 감지하고, 이를 기반으로 필요한 작업을 실행하는 방식입니다. 주로 UI 상호작용에서 마우스 클릭 이벤트를 처리하는 데 사용되며, 이벤트 기반 프로그래밍 패턴을 따릅니다.",
+    "index": 1
+}
+]

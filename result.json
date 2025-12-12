@@ -1,0 +1,53 @@
+[
+    {
+        "name": "findUser",
+        "signature": "findUser(id: string): User {",
+        "code_type": "Method",
+        "docstring": "/**\n     * Finds a user by ID.\n     * @param id User ID\n     */",
+        "line_from": 10,
+        "line_to": 12,
+        "context": {
+            "module": "unknown",
+            "file_path": "test_sample.ts",
+            "file_name": "test_sample.ts",
+            "struct_name": "UserService",
+            "snippet": "findUser(id: string): User {\n        return db.find(id);\n    }"
+        },
+        "text": "Method findUser defined in code.",
+        "index": 0
+    },
+    {
+        "name": "validate",
+        "signature": "private validate(user: User): boolean {",
+        "code_type": "Method",
+        "docstring": "No description available.",
+        "line_from": 14,
+        "line_to": 16,
+        "context": {
+            "module": "unknown",
+            "file_path": "test_sample.ts",
+            "file_name": "test_sample.ts",
+            "struct_name": "UserService",
+            "snippet": "private validate(user: User): boolean {\n        return user.age > 18;\n    }"
+        },
+        "text": "Method validate defined in code.",
+        "index": 1
+    },
+    {
+        "name": "helper",
+        "signature": "function helper(data: any) {",
+        "code_type": "Method",
+        "docstring": "No description available.",
+        "line_from": 19,
+        "line_to": 21,
+        "context": {
+            "module": "unknown",
+            "file_path": "test_sample.ts",
+            "file_name": "test_sample.ts",
+            "struct_name": "Global",
+            "snippet": "function helper(data: any) {\n    console.log(data);\n}"
+        },
+        "text": "Method helper defined in code.",
+        "index": 2
+    }
+]
